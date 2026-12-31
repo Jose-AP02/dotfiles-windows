@@ -10,8 +10,9 @@
   "border_offset": -1,
   "theme": {
     "palette": "Base16",
-    "name": "Ashes",
-    "unfocused_border": "Base03",
+    "name": "TokyoNightTerminalDark",
+    "single_border": "Base0D",
+    "unfocused_border": "Base02",
     "bar_accent": "Base0D"
   },
   "floating_applications": [
