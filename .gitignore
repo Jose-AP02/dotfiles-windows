@@ -1,0 +1,6 @@
+# secretos y temporales
+.env*
+.claude.json
+.claude/
+*.bak*
+*.log
