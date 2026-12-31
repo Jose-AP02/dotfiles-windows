@@ -4,8 +4,10 @@
 ;   - debajo de las ventanas, el fondo nuevo, porque Windows tarda unos 0,4 s en ponerlo
 
 DuracionFundido := 220   ; en milisegundos. 0 = sin transición
+Cambio := 0              ; número del último cambio: lo que quede de uno anterior se descarta
 
 Transicion(destino, cambiar) {
+    global Cambio
     static foto := 0, capaFoto := 0, capaFondo := 0
     ; con varios monitores, o con las animaciones de Windows desactivadas, cambio directo
     DllCall('SystemParametersInfo', 'UInt', 0x1042, 'UInt', 0, 'Int*', &animaciones := 1, 'UInt', 0)
@@ -14,7 +16,7 @@ Transicion(destino, cambiar) {
         return cambiar()
     if !foto
         foto := Lienzo(), capaFoto := Capa(), capaFondo := Capa()
-    SetTimer(QuitarFondo, 0)
+    Cambio += 1
 
     pantalla := DllCall('GetDC', 'Ptr', 0, 'Ptr')
     DllCall('BitBlt', 'Ptr', foto, 'Int', 0, 'Int', 0, 'Int', A_ScreenWidth, 'Int', A_ScreenHeight, 'Ptr', pantalla, 'Int', 0, 'Int', 0, 'UInt', 0xCC0020)
@@ -28,21 +30,46 @@ Transicion(destino, cambiar) {
         Fundir(capaFoto, foto, DuracionFundido)
     } finally
         DllCall('ShowWindow', 'Ptr', capaFoto, 'Int', 0)
-    SetTimer(QuitarFondo, -500)
-
-    QuitarFondo() {
-        Fundir(capaFondo, fondo, 120)      ; al volver a "normal", así aparecen los iconos
-        DllCall('ShowWindow', 'Ptr', capaFondo, 'Int', 0)
-    }
+    SetTimer(QuitarFondo.Bind(Cambio, capaFondo, fondo, foto, A_TickCount, 0), -200)
 }
 
-Fundir(capa, imagen, ms) {
+; Quita la capa de abajo cuando Windows ya ha puesto el fondo de verdad.
+; Pide verlo dos veces seguidas: si has cambiado varias veces, pueden llegar fondos atrasados.
+QuitarFondo(cambio_, capa, fondo, lienzo, desde, vistas) {
+    if cambio_ != Cambio
+        return
+    vistas := FondoPuesto(fondo, lienzo) ? vistas + 1 : 0
+    if vistas < 2 && A_TickCount - desde < 3000
+        return SetTimer(QuitarFondo.Bind(cambio_, capa, fondo, lienzo, desde, vistas), -80)
+    if Fundir(capa, fondo, 120, () => cambio_ = Cambio)      ; al volver a "normal", así aparecen los iconos
+        DllCall('ShowWindow', 'Ptr', capa, 'Int', 0)
+}
+
+; Compara 40 puntos del escritorio real, aunque esté tapado, con el fondo esperado.
+; Con que coincida más de la mitad basta: los iconos tapan algunos.
+FondoPuesto(fondo, lienzo) {
+    DllCall('PrintWindow', 'Ptr', WinExist('ahk_class Progman'), 'Ptr', lienzo, 'UInt', 2)
+    iguales := 0
+    loop 40 {
+        x := Round((Mod(A_Index - 1, 8) + 0.5) * A_ScreenWidth / 8), y := Round(((A_Index - 1) // 8 + 0.5) * A_ScreenHeight / 5)
+        a := DllCall('GetPixel', 'Ptr', lienzo, 'Int', x, 'Int', y, 'UInt'), b := DllCall('GetPixel', 'Ptr', fondo, 'Int', x, 'Int', y, 'UInt')
+        iguales += Abs((a & 255) - (b & 255)) + Abs((a >> 8 & 255) - (b >> 8 & 255)) + Abs((a >> 16 & 255) - (b >> 16 & 255)) < 40
+    }
+    return iguales > 20
+}
+
+Fundir(capa, imagen, ms, sigue := () => true) {
     inicio := A_TickCount
     while (t := (A_TickCount - inicio) / ms) < 1 {
+        if !sigue()                                       ; ha empezado otro cambio
+            return false
         Pintar(capa, imagen, Round(255 * (1 - t) ** 2))   ; rápido al principio y suave al final
         DllCall('dwmapi\DwmFlush')                        ; espera al siguiente fotograma
     }
+    if !sigue()
+        return false
     Pintar(capa, imagen, 0)
+    return true
 }
 
 ; Ventana sin marco que no recibe clics ni foco
@@ -77,7 +104,7 @@ FondoDe(n) {
     clave := FileGetTime(archivo) FileGetSize(archivo)
     if guardados.Has(n) && guardados[n].clave = clave
         return guardados[n].dc
-    if !imagen := LoadPicture(archivo, 'GDI+')
+    if !imagen := CargarImagen(archivo)
         return 0
     datos := Buffer(32, 0), DllCall('GetObject', 'Ptr', imagen, 'Int', 32, 'Ptr', datos)
     ancho := NumGet(datos, 4, 'Int'), alto := NumGet(datos, 8, 'Int')
@@ -92,5 +119,19 @@ FondoDe(n) {
     DllCall('SelectObject', 'Ptr', origen, 'Ptr', previo), DllCall('DeleteDC', 'Ptr', origen), DllCall('DeleteObject', 'Ptr', imagen)
     guardados[n] := {clave: clave, dc: dc}
     return dc
+}
+
+; Como LoadPicture, pero respetando el perfil de color de la imagen, igual que Windows
+CargarImagen(archivo) {
+    static gdi := 0
+    if !gdi
+        DllCall('LoadLibrary', 'Str', 'gdiplus'), datos := Buffer(24, 0), NumPut('UInt', 1, datos)
+        , DllCall('gdiplus\GdiplusStartup', 'Ptr*', &gdi, 'Ptr', datos, 'Ptr', 0)
+    DllCall('gdiplus\GdipCreateBitmapFromFileICM', 'WStr', archivo, 'Ptr*', &mapa := 0)
+    if !mapa
+        return 0
+    DllCall('gdiplus\GdipCreateHBITMAPFromBitmap', 'Ptr', mapa, 'Ptr*', &imagen := 0, 'UInt', 0xFF000000)
+    DllCall('gdiplus\GdipDisposeImage', 'Ptr', mapa)
+    return imagen
 }
 FondoDe('0'), FondoDe('1')   ; leídos ya al arrancar: el primer cambio también va fino
