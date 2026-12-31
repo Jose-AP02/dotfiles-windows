@@ -26,9 +26,9 @@
     {
       "workspaces": [
         { "name": "normal", "tile": false,
-          "wallpaper": { "path": "C:\\Users\\josea\\dotfiles-windows\\wallpapers\\normal.jpg", "generate_theme": false } },
+          "wallpaper": { "path": "$Env:USERPROFILE/dotfiles-windows/wallpapers/normal.jpg", "generate_theme": false } },
         { "name": "desarrollo", "layout": "BSP",
-          "wallpaper": { "path": "C:\\Users\\josea\\dotfiles-windows\\wallpapers\\desarrollo.png", "generate_theme": false } }
+          "wallpaper": { "path": "$Env:USERPROFILE/dotfiles-windows/wallpapers/desarrollo.png", "generate_theme": false } }
       ]
     }
   ]

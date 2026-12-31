@@ -7,3 +7,6 @@
 # nombres de archivos personales
 escritorio/*.json
 escritorio/orden.txt
+# fondos: pueden tener derechos de autor
+wallpapers/*
+!wallpapers/LEEME.md

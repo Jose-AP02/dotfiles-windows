@@ -68,7 +68,7 @@ widgets:
       label_placeholder: "..."
       class_name: "disco"
       exec_options:
-        run_cmd: 'powershell.exe -NoProfile -ExecutionPolicy Bypass -File "C:\Users\josea\dotfiles-windows\yasb\disco.ps1"'
+        run_cmd: 'powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%USERPROFILE%\dotfiles-windows\yasb\disco.ps1"'
         run_interval: 120000     # cada 2 minutos
         return_format: "json"
 

@@ -1,0 +1,3 @@
+﻿0|Papelera de reciclaje;Google Chrome
+1|Visual Studio Code
+19|Proyectos/;notas.txt
