@@ -1,0 +1,29 @@
+# Escritorios
+Win + 1 | Normal: ventanas sueltas
+Win + 2 | Desarrollo: se reparten solas
+Win + Ctrl + ← → | Anterior / siguiente
+
+# Ventanas
+Win + ← ↑ ↓ → | Mover el foco (en desarrollo)
+Win + W | Cerrar pestaña o ventana
+Alt + Tab | Cambiar de ventana
+
+# Abrir
+Win + Enter | Terminal
+Win + º | Terminal desplegable
+Win + Mayús + F | Elegir fondo
+Alt + F1 | Esta ayuda
+---
+# En la terminal
+Tab | Autocompletar con fzf
+Ctrl + R | Buscar en el historial
+z carpeta | Saltar a una carpeta
+y | Archivos (yazi)
+lg | Git (lazygit)
+ll / lt | Lista / árbol
+
+# En la barra
+Clic en GPU o disco | Cambiar el dato
+Clic en la imagen | Elegir fondo
+Clic en ? | Esta ayuda
+Clic derecho en ? | Elegir qué sale aquí

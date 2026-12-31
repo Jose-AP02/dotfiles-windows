@@ -25,7 +25,7 @@ bars:
     widgets:
       left: ["cpu", "memory", "gpu", "disk"]
       center: ["escritorios"]
-      right: ["wifi", "volume", "battery", "clock"]
+      right: ["fondos", "ayuda"]
 
 widgets:
   escritorios:
@@ -71,6 +71,36 @@ widgets:
         run_cmd: 'powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%USERPROFILE%\dotfiles-windows\yasb\disco.ps1"'
         run_interval: 120000     # cada 2 minutos
         return_format: "json"
+
+  # Galería de fondos: flechas y Enter. El elegido se queda en el escritorio actual.
+  fondos:
+    type: "yasb.wallpapers.WallpapersWidget"
+    options:
+      label: "<span>\uf03e</span>"
+      tooltip: false
+      # Tu carpeta de fondos: cambia esta línea por la que quieras, p. ej. 'D:\Fondos'
+      image_path: '$env:USERPROFILE\dotfiles-windows\wallpapers'
+      gallery:
+        type: "magnified"
+        image_width: 260
+        image_corner_radius: 12
+        accent_color: "#7aa2f7"
+      keybindings:
+        - keys: "win+shift+f"    # Win+Alt+W, la de Arch, es de la barra de juegos
+          action: "toggle_gallery"
+      run_after:
+        - 'powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\dotfiles-windows\komorebi\guardar-fondo.ps1" {image}'
+
+  # Chuleta de atajos, también con Alt+F1. Clic derecho: elegir qué sale en la barra
+  ayuda:
+    type: "yasb.custom.CustomWidget"
+    options:
+      label: "<span>\uf128</span>"
+      label_alt: "<span>\uf128</span>"
+      class_name: "ayuda"
+      callbacks:
+        on_left: 'exec "$env:LOCALAPPDATA\Programs\AutoHotkey\v2\AutoHotkey64.exe" "$env:USERPROFILE\dotfiles-windows\ahk\ayuda.ahk"'
+        on_right: 'exec "$env:LOCALAPPDATA\Programs\AutoHotkey\v2\AutoHotkey64.exe" "$env:USERPROFILE\dotfiles-windows\yasb\configurar.ahk"'
 
   wifi:
     type: "yasb.wifi.WifiWidget"

@@ -26,6 +26,8 @@
 .disco .icon   { color: #e0af68; }
 .disco .unidad { color: #9aa5ce; font-size: 12px; font-weight: 400; padding-left: 5px; }
 .volume-widget .icon  { color: #7dcfff; }
+.wallpapers-widget .icon { color: #bb9af7; padding-right: 0; }
+.ayuda .icon           { color: #e0af68; padding-right: 0; }
 .wifi-widget .icon    { color: #7aa2f7; padding-right: 0; }
 .battery-widget .icon { color: #9ece6a; }
 .clock-widget .icon   { color: #e0af68; }

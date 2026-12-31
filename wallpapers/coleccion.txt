@@ -1,0 +1,37 @@
+# nombre | dirección. Quita o añade líneas y ejecuta descargar.ps1
+
+# github.com/D3Ext/aesthetic-wallpapers
+minimal_landscape.jpg | https://raw.githubusercontent.com/D3Ext/aesthetic-wallpapers/main/images/minimal_landscape.jpg
+purple-mountain.png | https://raw.githubusercontent.com/D3Ext/aesthetic-wallpapers/main/images/purple-mountain.png
+pixelart_forest.jpg | https://raw.githubusercontent.com/D3Ext/aesthetic-wallpapers/main/images/pixelart_forest.jpg
+pixel-city.png | https://raw.githubusercontent.com/D3Ext/aesthetic-wallpapers/main/images/pixel-city.png
+pixelart_landscape.jpg | https://raw.githubusercontent.com/D3Ext/aesthetic-wallpapers/main/images/pixelart_landscape.jpg
+wide_tokyonight_skyline.jpg | https://raw.githubusercontent.com/D3Ext/aesthetic-wallpapers/main/images/wide_tokyonight_skyline.jpg
+anime_cafe_tokyonight.png | https://raw.githubusercontent.com/D3Ext/aesthetic-wallpapers/main/images/anime_cafe_tokyonight.png
+nord-street.png | https://raw.githubusercontent.com/D3Ext/aesthetic-wallpapers/main/images/nord-street.png
+planet_minimal.png | https://raw.githubusercontent.com/D3Ext/aesthetic-wallpapers/main/images/planet_minimal.png
+needing-space.jpg | https://raw.githubusercontent.com/D3Ext/aesthetic-wallpapers/main/images/needing-space.jpg
+wide_tokyonight_lines.png | https://raw.githubusercontent.com/D3Ext/aesthetic-wallpapers/main/images/wide_tokyonight_lines.png
+wavy_dark.png | https://raw.githubusercontent.com/D3Ext/aesthetic-wallpapers/main/images/wavy_dark.png
+smooth_blue.png | https://raw.githubusercontent.com/D3Ext/aesthetic-wallpapers/main/images/smooth_blue.png
+golden-mountains.png | https://raw.githubusercontent.com/D3Ext/aesthetic-wallpapers/main/images/golden-mountains.png
+japan_anime_city.jpg | https://raw.githubusercontent.com/D3Ext/aesthetic-wallpapers/main/images/japan_anime_city.jpg
+colorful-planets.jpg | https://raw.githubusercontent.com/D3Ext/aesthetic-wallpapers/main/images/colorful-planets.jpg
+landscape2.jpg | https://raw.githubusercontent.com/D3Ext/aesthetic-wallpapers/main/images/landscape2.jpg
+gruvbox_retrocity.png | https://raw.githubusercontent.com/D3Ext/aesthetic-wallpapers/main/images/gruvbox_retrocity.png
+pastel-city.png | https://raw.githubusercontent.com/D3Ext/aesthetic-wallpapers/main/images/pastel-city.png
+nord_dark_city.png | https://raw.githubusercontent.com/D3Ext/aesthetic-wallpapers/main/images/nord_dark_city.png
+purple_plane_landscape.png | https://raw.githubusercontent.com/D3Ext/aesthetic-wallpapers/main/images/purple_plane_landscape.png
+ultrawide_island.png | https://raw.githubusercontent.com/D3Ext/aesthetic-wallpapers/main/images/ultrawide_island.png
+astronaut-planet.jpg | https://raw.githubusercontent.com/D3Ext/aesthetic-wallpapers/main/images/astronaut-planet.jpg
+neon-shacks-nord.png | https://raw.githubusercontent.com/D3Ext/aesthetic-wallpapers/main/images/neon-shacks-nord.png
+shougan_castle.png | https://raw.githubusercontent.com/D3Ext/aesthetic-wallpapers/main/images/shougan_castle.png
+
+# codeberg.org/juna-lab/TokyoNight-Wallpapers
+mistymountains.jpg | https://codeberg.org/juna-lab/TokyoNight-Wallpapers/raw/branch/main/wallpapers/Nature%20%26%20Landscapes/mistymountains.jpg
+astronaut.png | https://codeberg.org/juna-lab/TokyoNight-Wallpapers/raw/branch/main/wallpapers/Space%20%26%20Cosmic/astronaut.png
+cyber-city.png | https://codeberg.org/juna-lab/TokyoNight-Wallpapers/raw/branch/main/wallpapers/Urban%20%26%20Architecture/cyber-city.png
+citynight.jpg | https://codeberg.org/juna-lab/TokyoNight-Wallpapers/raw/branch/main/wallpapers/Urban%20%26%20Architecture/citynight.jpg
+tokyo04.png | https://codeberg.org/juna-lab/TokyoNight-Wallpapers/raw/branch/main/wallpapers/Urban%20%26%20Architecture/tokyo04.png
+purplenightmare.png | https://codeberg.org/juna-lab/TokyoNight-Wallpapers/raw/branch/main/wallpapers/Seasonal%20%26%20Weather/purplenightmare.png
+forest_dark_winter.jpg | https://codeberg.org/juna-lab/TokyoNight-Wallpapers/raw/branch/main/wallpapers/Nature%20%26%20Landscapes/1-forest_dark_winter.jpg

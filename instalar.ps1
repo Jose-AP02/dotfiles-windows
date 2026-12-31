@@ -69,12 +69,17 @@ $modulo = Join-Path ([Environment]::GetFolderPath('MyDocuments')) 'PowerShell\Mo
 if (Test-Path $modulo) { Write-Host 'ya está: PSFzf' -ForegroundColor DarkGreen }
 else { Invoke-Paso 'Instalar el módulo PSFzf' { pwsh -NoProfile -Command 'Install-PSResource PSFzf -Repository PSGallery -Scope CurrentUser -TrustRepository' } }
 
-# 3. Fondos: no van en el repo. Si faltan, se usa el que tengas puesto.
-foreach ($f in 'normal.jpg', 'desarrollo.png') {
-    $destino = "$dot\wallpapers\$f"
-    if (Test-Path $destino) { Write-Host "ya está: wallpapers\$f" -ForegroundColor DarkGreen; continue }
-    Invoke-Paso "Usar tu fondo actual como wallpapers\$f" {
-        Copy-Item "$env:APPDATA\Microsoft\Windows\Themes\TranscodedWallpaper" $destino
+# 3. Fondos: no van en el repo, se descargan. El que ve cada escritorio está en komorebi\fondos.
+Invoke-Paso 'Descargar los fondos de wallpapers\coleccion.txt que falten' { & "$dot\wallpapers\descargar.ps1" }
+$iniciales = [ordered]@{ normal = 'minimal_landscape.jpg'; desarrollo = 'wide_tokyonight_lines.png' }
+foreach ($e in $iniciales.Keys) {
+    $destino = "$dot\komorebi\fondos\$e.jpg"
+    if (Test-Path $destino) { Write-Host "ya está: fondo de $e" -ForegroundColor DarkGreen; continue }
+    Invoke-Paso "Poner $($iniciales[$e]) en $e" {
+        New-Item -ItemType Directory -Force (Split-Path $destino) | Out-Null
+        $origen = "$dot\wallpapers\$($iniciales[$e])"
+        if (-not (Test-Path $origen)) { $origen = "$env:APPDATA\Microsoft\Windows\Themes\TranscodedWallpaper" }   # sin red: el que tengas
+        Copy-Item $origen $destino
     }
 }
 

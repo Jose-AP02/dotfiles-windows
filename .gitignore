@@ -10,3 +10,6 @@ escritorio/orden.txt
 # fondos: pueden tener derechos de autor
 wallpapers/*
 !wallpapers/LEEME.md
+!wallpapers/coleccion.txt
+!wallpapers/descargar.ps1
+komorebi/fondos/

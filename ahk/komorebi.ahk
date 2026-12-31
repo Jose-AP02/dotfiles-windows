@@ -109,6 +109,7 @@ IniciarEscucha()
 #^Right::IrA('cycle-workspace next')          ; super + ctrl + flechas, como en Arch
 #^Left::IrA('cycle-workspace previous')       ; (tapa el cambio de escritorio virtual de Windows)
 #Enter::Run('wt.exe')                         ; terminal (super + Return en sxhkd)
+!F1::Run('"' A_AhkPath '" "' A_ScriptDir '\ayuda.ahk"')   ; chuleta de atajos (alt + F1 en sxhkd)
 
 ; Win + flechas mueve el foco, pero solo en "desarrollo".
 ; En "normal" siguen acoplando ventanas, como en Windows.
