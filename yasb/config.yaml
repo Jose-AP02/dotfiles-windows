@@ -51,7 +51,7 @@ widgets:
       class_name: "temperatura"
       tooltip: false
       exec_options:
-        run_cmd: '"%USERPROFILE%\dotfiles-windows\yasb\temperatura.cmd"'
+        run_cmd: 'type "%TEMP%\dotfiles-temperatura.txt"'   # lo escribe ahk/temperatura.ahk
         run_interval: 5000
         return_format: "string"
         hide_empty: true

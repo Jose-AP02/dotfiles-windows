@@ -1,5 +1,6 @@
 #Requires AutoHotkey v2.0
 #SingleInstance Force
+#Include temperatura.ahk
 
 ; Equivalente a sxhkdrc: cada línea es un atajo y la orden que lanza.
 ; # = Win, ^ = Ctrl, ! = Alt
