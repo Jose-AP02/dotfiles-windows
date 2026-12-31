@@ -30,32 +30,53 @@ if ((Get-Module PSReadLine) -and -not [Console]::IsOutputRedirected) {
     Set-PSReadLineKeyHandler -Chord UpArrow   -Function HistorySearchBackward  # busca por lo ya escrito
     Set-PSReadLineKeyHandler -Chord DownArrow -Function HistorySearchForward
 
-    # Ctrl+R: historial con fzf
-    if (Test-Cmd fzf) {
-        Set-PSReadLineKeyHandler -Chord Ctrl+r -ScriptBlock {
-            $archivo = (Get-PSReadLineOption).HistorySavePath
-            if (-not (Test-Path $archivo)) { return }
-            $lineas = [IO.File]::ReadAllLines($archivo)
-            [array]::Reverse($lineas)
-            $elegida = $lineas | Select-Object -Unique | fzf --height 40% --layout reverse --no-sort
-            [Microsoft.PowerShell.PSConsoleReadLine]::InvokePrompt()
-            if ($elegida) {
-                [Microsoft.PowerShell.PSConsoleReadLine]::RevertLine()
-                [Microsoft.PowerShell.PSConsoleReadLine]::Insert($elegida)
-            }
-        }
+    # fzf-tab: Tab filtra con fzf. Ctrl+R = historial, Ctrl+T = archivos.
+    if ((Test-Cmd fzf) -and (Get-Module PSFzf -ListAvailable)) {
+        $env:FZF_DEFAULT_OPTS = '--height 40% --layout reverse --border rounded ' +
+            '--color=fg:#c0caf5,hl:#7dcfff,fg+:#c0caf5,bg+:#283457,hl+:#7dcfff,' +
+            'border:#565f89,prompt:#7aa2f7,pointer:#f7768e,marker:#9ece6a,info:#e0af68'
+        Import-Module PSFzf
+        Set-PsFzfOption -PSReadlineChordReverseHistory 'Ctrl+r' -PSReadlineChordProvider 'Ctrl+t'
+        Set-PSReadLineKeyHandler -Chord Tab -ScriptBlock { Invoke-FzfTabCompletion }
     }
 }
-
 # --- Herramientas ---
 if (Test-Cmd eza) {
     Remove-Item Alias:ls -Force -ErrorAction Ignore
     function ls { eza --icons=auto --group-directories-first @args }
+    function l  { eza --icons=auto --group-directories-first @args }
     function ll { eza -l --git --icons=auto --group-directories-first @args }
     function la { eza -la --git --icons=auto --group-directories-first @args }
     function lt { eza --tree --level=2 --icons=auto @args }
 }
-if (Test-Cmd bat) { $env:BAT_THEME = 'ansi' }   # usa los colores de la terminal
+if (Test-Cmd bat) {
+    $env:BAT_THEME = 'ansi'   # usa los colores de la terminal
+    Remove-Item Alias:cat -Force -ErrorAction Ignore
+    function cat  { if ($MyInvocation.ExpectingInput) { $input | bat --paging=never @args } else { bat --paging=never @args } }
+    function catn { if ($MyInvocation.ExpectingInput) { $input | bat --paging=never --style=plain @args } else { bat --paging=never --style=plain @args } }
+    Set-Alias catnl Get-Content
+}
+if (Test-Cmd lazygit) { Set-Alias lg lazygit }
+
+# yazi: al salir con q te deja en la carpeta donde estabas
+if (Test-Cmd yazi) {
+    $env:YAZI_FILE_ONE = 'C:\Program Files\Git\usr\bin\file.exe'
+    function y {
+        $tmp = [IO.Path]::GetTempFileName()
+        yazi @args --cwd-file="$tmp"
+        $destino = Get-Content -LiteralPath $tmp -Encoding utf8
+        if ($destino -and $destino -ne $PWD.Path) { Set-Location -LiteralPath $destino }
+        Remove-Item -LiteralPath $tmp
+    }
+}
+
+# Carpetas de una máquina de HTB
+function mkt { New-Item -ItemType Directory -Force nmap, content, exploits, scripts | Out-Null }
 
 # zoxide va al final: engancha el prompt que ya puso Oh My Posh
 if (Test-Cmd zoxide) { Invoke-Expression (& { (zoxide init powershell | Out-String) }) }
+
+# Solo en Windows Terminal, no en scripts
+if ($env:WT_SESSION -and -not [Console]::IsOutputRedirected -and (Test-Cmd fastfetch)) {
+    fastfetch -c "$dot\fastfetch\config.jsonc"
+}

@@ -4,15 +4,19 @@
 ; Equivalente a sxhkdrc: cada línea es un atajo y la orden que lanza.
 ; # = Win, ^ = Ctrl, ! = Alt
 
+Escritorio := '0'   ; último escritorio conocido
+
 Komorebic(args) {
     RunWait('komorebic.exe ' args, , 'Hide')
 }
 
 ; Pregunta a Komorebi en qué escritorio está y ajusta los iconos.
 SincronizarIconos() {
+    global Escritorio
     tmp := A_Temp '\komorebi-ws.txt'
     RunWait(A_ComSpec ' /c komorebic.exe query focused-workspace-index > "' tmp '"', , 'Hide')
-    MostrarIconos(Trim(FileRead(tmp), ' `t`r`n') != '1')   ; 1 = "desarrollo"
+    Escritorio := Trim(FileRead(tmp), ' `t`r`n')
+    MostrarIconos(Escritorio != '1')   ; 1 = "desarrollo"
 }
 
 ; Los iconos son una ventana (SysListView32) dentro del Explorador:
@@ -42,7 +46,18 @@ SincronizarIconos()                  ; estado correcto al arrancar
 #2::IrA('focus-workspace 1')                  ; escritorio "desarrollo"
 ^!PgDn::IrA('cycle-workspace next')           ; gesto de 4 dedos
 ^!PgUp::IrA('cycle-workspace previous')       ; gesto de 4 dedos
+#^Right::IrA('cycle-workspace next')          ; super + ctrl + flechas, como en Arch
+#^Left::IrA('cycle-workspace previous')       ; (tapa el cambio de escritorio virtual de Windows)
 #Enter::Run('wt.exe')                         ; terminal (super + Return en sxhkd)
+
+; Win + flechas mueve el foco, pero solo en "desarrollo".
+; En "normal" siguen acoplando ventanas, como en Windows.
+#HotIf Escritorio = '1'
+#Left::Komorebic('focus left')
+#Right::Komorebic('focus right')
+#Up::Komorebic('focus up')
+#Down::Komorebic('focus down')
+#HotIf
 
 ; Cierra lo mínimo: pestaña si la app tiene pestañas, si no la ventana (super + w en bspwm).
 CerrarActual() {
