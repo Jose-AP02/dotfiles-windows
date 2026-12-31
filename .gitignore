@@ -4,6 +4,9 @@
 .claude/
 *.bak*
 *.log
+# lo tuyo de antes de instalar y tus ajustes
+.antes/
+powershell/local.ps1
 # nombres de archivos personales
 escritorio/*.json
 escritorio/orden.txt

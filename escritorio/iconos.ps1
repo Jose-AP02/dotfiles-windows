@@ -1,5 +1,5 @@
 ﻿# Coloca los iconos del escritorio según orden.txt (columna|icono;icono...).
-# -Restaurar los devuelve a como estaban. Solo cambia posiciones, no toca archivos.
+# La primera vez guarda cómo estaban y -Restaurar los devuelve ahí. Solo cambia posiciones, no toca archivos.
 param([switch]$Restaurar)
 if ($PSVersionTable.PSEdition -eq 'Core') {   # la API COM se compila con PowerShell 5.1
     $extra = if ($Restaurar) { '-Restaurar' }
@@ -7,9 +7,14 @@ if ($PSVersionTable.PSEdition -eq 'Core') {   # la API COM se compila con PowerS
 }
 Add-Type -Path "$PSScriptRoot\Desk.cs" -ReferencedAssemblies Microsoft.CSharp, System.Core
 $iconos = [Desk]::Get()
+$copia = "$PSScriptRoot\iconos-antes.json"
+if ($Restaurar -and -not (Test-Path $copia)) { throw 'No hay copia de las posiciones: iconos.ps1 no se ha usado antes.' }
+if (-not $Restaurar -and -not (Test-Path $copia)) {
+    ConvertTo-Json @($iconos | Select-Object Name, Path, X, Y) | Set-Content $copia -Encoding utf8 -ErrorAction Stop
+}
 $destino = New-Object 'Collections.Generic.Dictionary[string,int[]]'
 if ($Restaurar) {
-    Get-Content "$PSScriptRoot\iconos-antes.json" -Raw -Encoding utf8 | ConvertFrom-Json | ForEach-Object { $_ } |
+    Get-Content $copia -Raw -Encoding utf8 | ConvertFrom-Json | ForEach-Object { $_ } |
         ForEach-Object { $destino[$_.Path] = [int[]]($_.X, $_.Y) }
 } else {
     foreach ($linea in Get-Content "$PSScriptRoot\orden.txt" -Encoding utf8 | Where-Object { $_ }) {

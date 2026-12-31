@@ -1,24 +1,18 @@
 # dotfiles-windows
 
-Mi Windows 11 con el flujo de mi Arch (bspwm + sxhkd + polybar), sin perder el Windows de siempre. Colores Tokyo Night.
+Dos escritorios en Windows 11: uno normal y otro que coloca las ventanas solo. Con una barra de datos arriba, atajos de teclado, fondos fáciles de cambiar y colores Tokyo Night.
+
+Es el flujo de mi Arch Linux llevado a Windows.
 
 ![Escritorio de desarrollo con tres terminales repartidas](capturas/desarrollo.jpg)
 
 <!-- Vídeo: pendiente. -->
 
-| En Arch | Aquí | Config |
-|---|---|---|
-| bspwm | [Komorebi](https://github.com/LGUG2Z/komorebi) | `komorebi/` |
-| sxhkd | [AutoHotkey v2](https://www.autohotkey.com/) | `ahk/` |
-| polybar | [YASB](https://github.com/amnweb/yasb) | `yasb/` |
-| zsh + powerlevel10k | PowerShell 7 + [Oh My Posh](https://ohmyposh.dev/) | `powershell/`, `ohmyposh/` |
-| alacritty | Windows Terminal | `windows-terminal/` |
-
 ## La idea
 
 Hay dos escritorios:
 
-1. **normal**: ventanas flotantes e iconos a la vista. Es el Windows de siempre.
+1. **normal**: ventanas flotantes e iconos a la vista, como el Windows de siempre. Solo cambian [algunos atajos](#atajos).
 2. **desarrollo**: las ventanas se reparten solas (BSP) y los iconos se ocultan.
 
 Cada aplicación se queda en el escritorio donde la abres, y cada escritorio tiene su fondo.
@@ -43,9 +37,37 @@ Clic derecho en el **?** y marca lo que quieras ver. Wifi, volumen, batería y h
 
 ![Ventana con casillas para configurar la barra](capturas/configurar.jpg)
 
+### Con qué está hecho
+
+| En Arch | Aquí | Config |
+|---|---|---|
+| bspwm | [Komorebi](https://github.com/LGUG2Z/komorebi) | `komorebi/` |
+| sxhkd | [AutoHotkey v2](https://www.autohotkey.com/) | `ahk/` |
+| polybar | [YASB](https://github.com/amnweb/yasb) | `yasb/` |
+| zsh + powerlevel10k | PowerShell 7 + [Oh My Posh](https://ohmyposh.dev/) | `powershell/`, `ohmyposh/` |
+| alacritty | Windows Terminal | `windows-terminal/` |
+
 ## Instalación
 
-Necesitas Windows 11, `winget` y `git`. Las configs cuentan con que el repo esté en tu carpeta de usuario:
+Necesitas Windows 11, `winget` (instala programas; viene con Windows) y `git` (descarga el proyecto). Abre **PowerShell** desde el menú Inicio y comprueba que los tienes:
+
+```powershell
+winget --version
+git --version
+```
+
+Cada uno debe responder con un número. Si falta `git`, instálalo y abre otra ventana de PowerShell:
+
+```powershell
+winget install --id Git.Git -e
+```
+
+Si falta `winget`, instala "Instalador de aplicación" desde Microsoft Store.
+
+> [!NOTE]
+> Komorebi es gratis para uso personal, pero **no para usarlo en el trabajo**: necesita una [licencia comercial](https://lgug2z.com/software/komorebi). El instalador acepta por ti las condiciones de los programas que descarga con `winget`.
+
+Descarga el proyecto. Tiene que estar en tu carpeta de usuario:
 
 ```powershell
 git clone https://github.com/Jose-AP02/dotfiles-windows "$HOME\dotfiles-windows"
@@ -68,13 +90,23 @@ Qué hace, en orden:
 
 1. Instala los programas que falten. Komorebi y YASB van a `Archivos de programa`, así que Windows pide permiso de administrador.
 2. Instala la fuente JetBrainsMono Nerd Font y el módulo PSFzf.
-3. Descarga la colección de fondos y pone uno en cada escritorio.
-4. Crea las variables de usuario `KOMOREBI_CONFIG_HOME` y `YASB_CONFIG_HOME`.
-5. Añade una línea a tu perfil de PowerShell 7.
-6. Sustituye la config de Windows Terminal y guarda una copia de la tuya al lado.
-7. Crea los accesos directos de Inicio.
+3. Descarga la colección de fondos (32 imágenes, unos 18 MB) y pone uno en cada escritorio. Guarda una copia del tuyo.
+4. Crea las variables de usuario `KOMOREBI_CONFIG_HOME` y `YASB_CONFIG_HOME`. Si ya las tenías, guarda su valor.
+5. Añade una línea a tu perfil de PowerShell 7. Esa línea cambia el prompt, los colores, Tab, las flechas, Ctrl+R y Ctrl+T, y sustituye `ls` y `cat`. Lo que pongas después de ella manda sobre lo mío.
+6. Sustituye la config de Windows Terminal. La tuya queda en `.antes\terminal.json`.
+7. Ajusta la barra si solo tienes una gráfica.
+8. Crea los accesos directos de Inicio.
 
 Al terminar, cierra sesión y vuelve a entrar.
+
+### Si algo falla
+
+Puedes repetir el instalador las veces que quieras: se salta lo que ya está.
+
+- **Un programa no se instala:** repite. Si sigue igual, prueba `winget install --id NOMBRE -e` con el nombre que sale en el aviso.
+- **Dice "Instalación incompleta":** falta el programa que nombra. Instálalo y repite.
+- **No van los atajos o no sale la barra:** cierra sesión y vuelve a entrar.
+- **Dice "Clona el repo en...":** la carpeta está en otro sitio. Muévela a la ruta que indica.
 
 ## Paseo rápido
 
@@ -89,17 +121,19 @@ Al terminar, cierra sesión y vuelve a entrar.
 
 ## Atajos
 
-| Atajo | Qué hace |
-|---|---|
-| Win+1 / Win+2 | Ir a normal / desarrollo |
-| Win+Ctrl+←/→ | Escritorio anterior / siguiente |
-| Ctrl+Alt+RePág/AvPág | Lo mismo, para un gesto de 4 dedos del touchpad |
-| Win+flechas | Mover el foco (solo en desarrollo) |
-| Win+Enter | Terminal |
-| Win+W | Cerrar pestaña o ventana |
-| Win+Mayús+F | Galería de fondos |
-| Alt+F1 | Ayuda de atajos |
-| Win+º | Terminal desplegable, con otra ya abierta |
+Funcionan en los dos escritorios, salvo Win+flechas.
+
+| Atajo | Qué hace | Lo que hacía en Windows |
+|---|---|---|
+| Win+1 / Win+2 | Ir a normal / desarrollo | Abrir la 1.ª o 2.ª app de la barra de tareas |
+| Win+Ctrl+←/→ | Escritorio anterior / siguiente | Cambiar de escritorio virtual |
+| Ctrl+Alt+RePág/AvPág | Lo mismo, para un gesto de 4 dedos del touchpad | |
+| Win+flechas | Mover el foco (solo en desarrollo) | Acoplar ventanas |
+| Win+Enter | Terminal | |
+| **Win+W** | **Cerrar** pestaña o ventana | Abrir los widgets |
+| Win+Mayús+F | Galería de fondos | |
+| Alt+F1 | Ayuda de atajos | |
+| Win+º | Terminal desplegable, con otra ya abierta | Lo mismo |
 
 En la terminal: `ls`, `ll`, `la`, `lt` (eza), `cat` (bat), `z carpeta` (zoxide), `lg` (lazygit), `y` (yazi).
 
@@ -108,11 +142,12 @@ En la terminal: `ls`, `ll`, `la`, `lt` (eza), `cat` (bat), `z carpeta` (zoxide),
 - **Fondos:** copia los tuyos en `wallpapers/` y saldrán en la galería. Para usar otra carpeta, cambia `image_path` en `yasb/config.yaml`.
 - **Colección:** las direcciones están en `wallpapers/coleccion.txt`. Añade o quita líneas y ejecuta `wallpapers/descargar.ps1`.
 - **Barra:** clic derecho en el **?**. Para más detalle, `yasb/config.yaml` y `yasb/styles.css`, que se recargan al guardar.
-- **Letra de la terminal:** `font.size` en `windows-terminal/settings.json`, o Ctrl+rueda para un momento.
+- **Letra de la terminal:** en Windows Terminal, Configuración > Valores predeterminados > Apariencia. Con Ctrl+rueda la cambias solo un momento.
+- **Tus alias y funciones:** en `powershell/local.ps1`. Git lo ignora.
 - **Atajos:** `ahk/komorebi.ahk`. Ábrelo otra vez para recargarlo.
 - **Una aplicación te sigue de un escritorio a otro:** Komorebi no la gestiona. Añádela a `layered_applications` en `komorebi/komorebi.json`. El nombre distingue mayúsculas y debe ser el que ve Windows (`claude.exe`, no `Claude.exe`).
-- **La temperatura de la GPU marca 0°:** cambia `gpu_index` en `yasb/config.yaml`.
-- **Iconos del escritorio:** copia `escritorio/orden.ejemplo.txt` como `orden.txt`, pon los tuyos y ejecuta `escritorio/iconos.ps1`.
+- **La temperatura de la GPU marca 0°:** cambia `gpu_index` en `yasb/config.yaml` por 0 o 1.
+- **Iconos del escritorio:** copia `escritorio/orden.ejemplo.txt` como `orden.txt`, pon los tuyos y ejecuta `escritorio/iconos.ps1`. La primera vez guarda cómo estaban: `iconos.ps1 -Restaurar` los devuelve.
 
 ## Deshacer
 
@@ -120,10 +155,26 @@ En la terminal: `ls`, `ll`, `la`, `lt` (eza), `cat` (bat), `z carpeta` (zoxide),
 powershell -ExecutionPolicy Bypass -File .\instalar.ps1 -Quitar
 ```
 
-Quita el arranque, las variables y la línea del perfil. Los programas se quedan: se desinstalan con `winget uninstall`.
+Quita el arranque y la línea del perfil, y devuelve tus variables y tu config de Windows Terminal. Después cierra sesión para que se pare todo.
 
-## Créditos
+**No borres la carpeta del proyecto antes de quitarlo**: tus copias están dentro, en `.antes`. Ahí queda también tu fondo anterior (`fondo.jpg`), que tienes que volver a poner tú.
 
-- `komorebi/applications.json` viene de [komorebi-application-specific-configuration](https://github.com/LGUG2Z/komorebi-application-specific-configuration).
+Se quedan los programas, la fuente JetBrainsMono, el módulo PSFzf y los fondos descargados. Para desinstalar un programa, usa `winget uninstall --id NOMBRE -e` con uno de estos:
+
+```text
+LGUG2Z.komorebi            AutoHotkey.AutoHotkey      AmN.yasb
+Microsoft.WindowsTerminal  Microsoft.PowerShell       JanDeDobbeleer.OhMyPosh
+junegunn.fzf               eza-community.eza          sharkdp.bat
+ajeetdsouza.zoxide         sxyazi.yazi                JesseDuffield.lazygit
+Fastfetch-cli.Fastfetch
+```
+
+Algunos quizá ya los tenías. Para saberlo, guarda la salida de `-Simular` antes de instalar: los marca con "ya está".
+
+## Licencia y créditos
+
+Mi parte tiene licencia [MIT](LICENSE). No cubre lo que es de otros:
+
+- `komorebi/applications.json` viene de [komorebi-application-specific-configuration](https://github.com/LGUG2Z/komorebi-application-specific-configuration), también MIT, de su autor.
 - Colores de [Tokyo Night](https://github.com/folke/tokyonight.nvim). La ayuda y el selector de fondos se inspiran en los [dotfiles de gh0stzk](https://github.com/gh0stzk/dotfiles).
 - Los fondos no están en el repo: se descargan de [aesthetic-wallpapers](https://github.com/D3Ext/aesthetic-wallpapers) y [TokyoNight-Wallpapers](https://codeberg.org/juna-lab/TokyoNight-Wallpapers). Los derechos son de sus autores. Si uno es tuyo y no quieres que salga, abre un issue y lo quito.

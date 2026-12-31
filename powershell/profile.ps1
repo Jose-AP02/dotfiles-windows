@@ -1,4 +1,4 @@
-# Equivalente a .zshrc. Lo carga Documents\PowerShell\Microsoft.PowerShell_profile.ps1
+﻿# Equivalente a .zshrc. Lo carga Documents\PowerShell\Microsoft.PowerShell_profile.ps1
 
 $dot = Split-Path $PSScriptRoot
 function Test-Cmd($n) { [bool](Get-Command $n -CommandType Application -ErrorAction Ignore) }
@@ -70,8 +70,8 @@ if (Test-Cmd yazi) {
     }
 }
 
-# Carpetas de una máquina de HTB
-function mkt { New-Item -ItemType Directory -Force nmap, content, exploits, scripts | Out-Null }
+# Tus cosas, en powershell\local.ps1 (Git lo ignora)
+if (Test-Path "$PSScriptRoot\local.ps1") { . "$PSScriptRoot\local.ps1" }
 
 # zoxide va al final: engancha el prompt que ya puso Oh My Posh
 if (Test-Cmd zoxide) { Invoke-Expression (& { (zoxide init powershell | Out-String) }) }

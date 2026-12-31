@@ -48,7 +48,7 @@ widgets:
     options:
       label: "<span>\uf2c9</span> {info[temp]}°"
       label_alt: "<span>\uf2c9</span> {info[utilization]}%"
-      gpu_index: 1               # 0 = Intel integrada, 1 = RTX 4050
+      gpu_index: 1               # con dos gráficas; con una, 0 (lo ajusta instalar.ps1)
       hide_decimal: true
       update_interval: 5000
 
@@ -99,8 +99,8 @@ widgets:
       label_alt: "<span>\uf128</span>"
       class_name: "ayuda"
       callbacks:
-        on_left: 'exec "$env:LOCALAPPDATA\Programs\AutoHotkey\v2\AutoHotkey64.exe" "$env:USERPROFILE\dotfiles-windows\ahk\ayuda.ahk"'
-        on_right: 'exec "$env:LOCALAPPDATA\Programs\AutoHotkey\v2\AutoHotkey64.exe" "$env:USERPROFILE\dotfiles-windows\yasb\configurar.ahk"'
+        on_left: 'exec "$env:USERPROFILE\dotfiles-windows\ahk\abrir.cmd" "ahk\ayuda.ahk"'
+        on_right: 'exec "$env:USERPROFILE\dotfiles-windows\ahk\abrir.cmd" "yasb\configurar.ahk"'
 
   wifi:
     type: "yasb.wifi.WifiWidget"

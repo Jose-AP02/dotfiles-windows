@@ -77,17 +77,29 @@ Escuchar() {
     datos := Buffer(disponibles), leidos := 0
     DllCall('ReadFile', 'Ptr', Tuberia, 'Ptr', datos, 'UInt', disponibles, 'UInt*', &leidos, 'Ptr', 0)
     Acumulado .= StrGet(datos, leidos, 'UTF-8')
-    ; Cada aviso trae el estado completo: interesa el "focused" de los escritorios.
-    static patron := '"workspaces":\s*\{\s*"elements":\s*(\[(?:[^\[\]"]++|"(?:[^"\\]++|\\.)*+"|(?1))*+\]),\s*"focused":\s*(\d+)'
-    pos := 1, actual := ''
-    while pos := RegExMatch(Acumulado, patron, &m, pos)
-        actual := m[2], pos += m.Len
-        , fin := pos
+    fin := 0
+    actual := EscritorioEnUso(Acumulado, &fin)
     if actual != '' {
         Acumulado := SubStr(Acumulado, fin)
         AplicarEscritorio(actual)
     } else if StrLen(Acumulado) > 1000000
         Acumulado := ''
+}
+
+; Cada aviso trae el estado completo. Interesa el último: qué monitor tiene el foco
+; y, dentro de él, qué escritorio.
+EscritorioEnUso(texto, &fin) {
+    static lista := '":\s*\{\s*"elements":\s*(\[(?:[^\[\]"]++|"(?:[^"\\]++|\\.)*+"|(?1))*+\]),\s*"focused":\s*(\d+)'
+    pos := 1, monitores := '', enFoco := 0
+    while pos := RegExMatch(texto, '"monitors' lista, &m, pos)
+        monitores := m[1], enFoco := Integer(m[2]), pos += m.Len, fin := pos
+    pos := 1, escritorio := ''
+    loop monitores = '' ? 0 : enFoco + 1 {
+        if !(pos := RegExMatch(monitores, '"workspaces' lista, &m, pos))
+            return ''
+        escritorio := m[2], pos += m.Len
+    }
+    return escritorio
 }
 
 AplicarEscritorio(n) {

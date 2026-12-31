@@ -39,5 +39,5 @@ DllCall('dwmapi\DwmSetWindowAttribute', 'Ptr', v.Hwnd, 'UInt', 33, 'Int*', 2, 'U
 OnMessage(0x0006, AlCambiarFoco)
 AlCambiarFoco(w, *) {          ; WM_ACTIVATE con 0: ha perdido el foco
     if !(w & 0xFFFF)
-        ExitApp()
+        SetTimer(ExitApp, -300)   ; con margen: cerrarse a mitad del cambio le quitaba el foco a la galería
 }
