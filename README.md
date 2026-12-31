@@ -144,6 +144,7 @@ En la terminal: `ls`, `ll`, `la`, `lt` (eza), `cat` (bat), `z carpeta` (zoxide),
 - **Barra:** clic derecho en el **?**. Para más detalle, `yasb/config.yaml` y `yasb/styles.css`, que se recargan al guardar.
 - **Letra de la terminal:** en Windows Terminal, Configuración > Valores predeterminados > Apariencia. Con Ctrl+rueda la cambias solo un momento.
 - **Tus alias y funciones:** en `powershell/local.ps1`. Git lo ignora.
+- **Fundido al cambiar de escritorio:** `DuracionFundido` en `ahk/transicion.ahk`, en milisegundos; con 0 se quita. Sale al usar los atajos y con un solo monitor.
 - **Atajos:** `ahk/komorebi.ahk`. Ábrelo otra vez para recargarlo.
 - **Una aplicación te sigue de un escritorio a otro:** Komorebi no la gestiona. Añádela a `layered_applications` en `komorebi/komorebi.json`. El nombre distingue mayúsculas y debe ser el que ve Windows (`claude.exe`, no `Claude.exe`).
 - **Temperatura:** es la del procesador, leída del sensor de la placa. Si tu equipo no lo tiene, la pastilla no sale.

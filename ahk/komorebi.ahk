@@ -1,5 +1,6 @@
 #Requires AutoHotkey v2.0
 #SingleInstance Force
+#Include transicion.ahk
 #Include temperatura.ahk
 
 ; Equivalente a sxhkdrc: cada línea es un atajo y la orden que lanza.
@@ -36,7 +37,13 @@ MostrarIconos(mostrar) {
 }
 
 IrA(args) {
-    Komorebic(args)
+    Critical()                 ; si pulsas muy rápido, los cambios van en orden
+    destino := RegExMatch(args, 'focus-workspace (\d)', &m) ? m[1] : Escritorio = '0' ? '1' : '0'
+    if destino = Escritorio
+        return
+    Transicion(destino, () => Komorebic(args))
+    if Conectada
+        Escuchar()
     if !Conectada              ; sin avisos de Komorebi, se pregunta a mano
         SincronizarIconos()
 }
