@@ -1,0 +1,93 @@
+# Equivalente al config.ini de polybar. Se carga desde YASB_CONFIG_HOME.
+watch_stylesheet: true
+watch_config: true
+debug: false
+
+bars:
+  principal:
+    enabled: true
+    screens: ["primary"]
+    class_name: "yasb-bar"
+    alignment:
+      position: "top"
+      align: "center"
+    window_flags:
+      windows_app_bar: true      # reserva el hueco: las ventanas no la tapan
+      hide_on_fullscreen: true
+    dimensions:
+      width: "100%"
+      height: 36
+    padding:
+      top: 2
+      left: 6
+      bottom: 0
+      right: 6
+    widgets:
+      left: ["cpu", "memory", "gpu", "disk"]
+      center: ["escritorios"]
+      right: ["wifi", "volume", "battery", "clock"]
+
+widgets:
+  escritorios:
+    type: "komorebi.workspaces.WorkspaceWidget"
+    options:
+      label_offline: "komorebi parado"
+      label_workspace_btn: "{name}"
+      label_workspace_active_btn: "{name}"
+      label_workspace_populated_btn: "{name}"
+
+  cpu:
+    type: "yasb.cpu.CpuWidget"
+    options:
+      label: "<span>\uf4bc</span> {info[percent][total]:.0f}%"
+      update_interval: 2000
+
+  # Clic: cambia entre temperatura y uso
+  gpu:
+    type: "yasb.gpu.GpuWidget"
+    options:
+      label: "<span>\uf2c9</span> {info[temp]}°"
+      label_alt: "<span>\uf2c9</span> {info[utilization]}%"
+      gpu_index: 1               # 0 = Intel integrada, 1 = RTX 4050
+      hide_decimal: true
+      update_interval: 5000
+
+  memory:
+    type: "yasb.memory.MemoryWidget"
+    options:
+      label: "<span>\uefc5</span> {virtual_mem_percent}%"
+      hide_decimal: true
+      update_interval: 5000
+
+  # Clic: cambia entre GB libres y porcentaje usado
+  disk:
+    type: "yasb.disk.DiskWidget"
+    options:
+      label: "<span>\uf0a0</span> {space[free][gb]} libres"
+      label_alt: "<span>\uf0a0</span> {space[used][percent]} usado"
+      volume_label: "C"
+      decimal_display: 0
+      update_interval: 60
+
+  wifi:
+    type: "yasb.wifi.WifiWidget"
+    options:
+      label: "<span>{wifi_icon}</span>"
+      label_alt: "<span>{wifi_icon}</span> {wifi_name}"
+      update_interval: 5000
+
+  volume:
+    type: "yasb.volume.VolumeWidget"
+    options:
+      label: "<span>{icon}</span> {level}"
+
+  battery:
+    type: "yasb.battery.BatteryWidget"
+    options:
+      label: "<span>{icon}</span> {percent}%"
+
+  clock:
+    type: "yasb.clock.ClockWidget"
+    options:
+      label: "<span>\uf017</span> {%H:%M}"
+      label_alt: "<span>\uf073</span> {%d/%m/%Y}"

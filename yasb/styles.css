@@ -1,0 +1,57 @@
+/* Pastillas estilo polybar emilia, colores Tokyo Night */
+* {
+    font-family: "JetBrainsMono NFP", "JetBrainsMono NF";
+    font-size: 13px;
+    font-weight: 600;
+    color: #c0caf5;
+    margin: 0;
+    padding: 0;
+}
+
+/* La barra es transparente: solo se ven las pastillas */
+.yasb-bar { background-color: transparent; }
+
+.widget .widget-container {
+    background-color: #1a1b26;
+    border-radius: 13px;
+    margin: 4px 3px;
+    padding: 0 10px;
+}
+.widget .icon { font-size: 15px; padding-right: 6px; }
+
+/* Un color por icono, como en la polybar */
+.cpu-widget .icon     { color: #7aa2f7; }
+.gpu-widget .icon     { color: #9ece6a; }
+.memory-widget .icon  { color: #bb9af7; }
+.disk-widget .icon    { color: #e0af68; }
+.volume-widget .icon  { color: #7dcfff; }
+.wifi-widget .icon    { color: #7aa2f7; padding-right: 0; }
+.battery-widget .icon { color: #9ece6a; }
+.clock-widget .icon   { color: #e0af68; }
+
+/* Avisos */
+.cpu-widget .label.status-critical,
+.memory-widget .label.status-critical,
+.disk-widget .label.status-critical,
+.battery-widget .label.status-critical,
+.battery-widget .icon.status-critical { color: #f7768e; }
+.battery-widget .icon.status-low      { color: #e0af68; }
+.volume-widget .icon.muted            { color: #565f89; }
+
+/* Escritorios */
+.komorebi-workspaces .widget-container { padding: 0 4px; }
+.komorebi-workspaces .ws-btn {
+    background-color: transparent;
+    border: none;
+    border-radius: 9px;
+    color: #565f89;
+    margin: 4px 2px;
+    padding: 0 10px;
+}
+.komorebi-workspaces .ws-btn.populated { color: #c0caf5; }
+.komorebi-workspaces .ws-btn.active    { background-color: #7aa2f7; color: #1a1b26; }
+
+/* Menús */
+.clock-popup.calendar, .audio-menu, .wifi-menu, .context-menu {
+    background-color: #1a1b26;
+}
