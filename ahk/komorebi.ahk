@@ -36,11 +36,71 @@ MostrarIconos(mostrar) {
 
 IrA(args) {
     Komorebic(args)
-    SincronizarIconos()
+    if !Conectada              ; sin avisos de Komorebi, se pregunta a mano
+        SincronizarIconos()
+}
+
+; Escucha los avisos de Komorebi (como "bspc subscribe") por una tubería con nombre.
+; Así los iconos se ajustan cambies como cambies: atajo, clic en la barra o Alt+Tab.
+NombreTuberia := 'ahk-iconos-' DllCall('GetCurrentProcessId')
+Tuberia := 0, Conectada := false, Acumulado := '', UltimoIntento := 0
+
+IniciarEscucha() {
+    global Tuberia
+    ; 1 = solo entrada, 1 = sin bloqueo: el script nunca se queda esperando
+    Tuberia := DllCall('CreateNamedPipe', 'Str', '\\.\pipe\' NombreTuberia, 'UInt', 1, 'UInt', 1
+        , 'UInt', 1, 'UInt', 65536, 'UInt', 1048576, 'UInt', 0, 'Ptr', 0, 'Ptr')
+    if Tuberia = -1
+        return
+    DllCall('ConnectNamedPipe', 'Ptr', Tuberia, 'Ptr', 0)
+    SetTimer(Escuchar, 100)
+}
+
+Escuchar() {
+    global Conectada, Acumulado, UltimoIntento
+    disponibles := 0
+    if !DllCall('PeekNamedPipe', 'Ptr', Tuberia, 'Ptr', 0, 'UInt', 0, 'Ptr', 0, 'UInt*', &disponibles, 'Ptr', 0) {
+        if Conectada {         ; Komorebi se ha cerrado: volver a esperar
+            Conectada := false, Acumulado := ''
+            DllCall('DisconnectNamedPipe', 'Ptr', Tuberia)
+            DllCall('ConnectNamedPipe', 'Ptr', Tuberia, 'Ptr', 0)
+        }
+        if A_TickCount - UltimoIntento > 5000 && ProcessExist('komorebi.exe') {
+            UltimoIntento := A_TickCount
+            Run('komorebic.exe subscribe-pipe ' NombreTuberia, , 'Hide')
+        }
+        return
+    }
+    Conectada := true
+    if !disponibles
+        return
+    datos := Buffer(disponibles), leidos := 0
+    DllCall('ReadFile', 'Ptr', Tuberia, 'Ptr', datos, 'UInt', disponibles, 'UInt*', &leidos, 'Ptr', 0)
+    Acumulado .= StrGet(datos, leidos, 'UTF-8')
+    ; Cada aviso trae el estado completo: interesa el "focused" de los escritorios.
+    static patron := '"workspaces":\s*\{\s*"elements":\s*(\[(?:[^\[\]"]++|"(?:[^"\\]++|\\.)*+"|(?1))*+\]),\s*"focused":\s*(\d+)'
+    pos := 1, actual := ''
+    while pos := RegExMatch(Acumulado, patron, &m, pos)
+        actual := m[2], pos += m.Len
+        , fin := pos
+    if actual != '' {
+        Acumulado := SubStr(Acumulado, fin)
+        AplicarEscritorio(actual)
+    } else if StrLen(Acumulado) > 1000000
+        Acumulado := ''
+}
+
+AplicarEscritorio(n) {
+    global Escritorio
+    if n = Escritorio
+        return
+    Escritorio := n
+    MostrarIconos(n != '1')
 }
 
 OnExit((*) => MostrarIconos(true))   ; si cierras el script, los iconos vuelven
 SincronizarIconos()                  ; estado correcto al arrancar
+IniciarEscucha()
 
 #1::IrA('focus-workspace 0')                  ; escritorio "normal"
 #2::IrA('focus-workspace 1')                  ; escritorio "desarrollo"

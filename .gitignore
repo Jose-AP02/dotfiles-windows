@@ -4,3 +4,6 @@
 .claude/
 *.bak*
 *.log
+# nombres de archivos personales
+escritorio/*.json
+escritorio/orden.txt
