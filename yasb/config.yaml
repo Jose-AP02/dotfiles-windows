@@ -61,13 +61,16 @@ widgets:
 
   # Clic: cambia entre GB libres y porcentaje usado
   disk:
-    type: "yasb.disk.DiskWidget"
+    type: "yasb.custom.CustomWidget"
     options:
-      label: "<span>\uf0a0</span> {space[free][gb]} libres"
-      label_alt: "<span>\uf0a0</span> {space[used][percent]} usado"
-      volume_label: "C"
-      decimal_display: 0
-      update_interval: 60
+      label: "<span>\uf0a0</span> {data[libre]} <span class='unidad'>GB libres</span>"
+      label_alt: "<span>\uf0a0</span> {data[usado]} <span class='unidad'>% usado</span>"
+      label_placeholder: "..."
+      class_name: "disco"
+      exec_options:
+        run_cmd: 'powershell.exe -NoProfile -ExecutionPolicy Bypass -File "C:\Users\josea\dotfiles-windows\yasb\disco.ps1"'
+        run_interval: 120000     # cada 2 minutos
+        return_format: "json"
 
   wifi:
     type: "yasb.wifi.WifiWidget"

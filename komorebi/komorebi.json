@@ -20,7 +20,7 @@
     { "kind": "Exe", "id": "blender.exe", "matching_strategy": "Equals" }
   ],
   "layered_applications": [
-    { "kind": "Exe", "id": "Claude.exe", "matching_strategy": "Equals" }
+    { "kind": "Exe", "id": "claude.exe", "matching_strategy": "Equals" }
   ],
   "monitors": [
     {
