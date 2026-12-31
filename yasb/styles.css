@@ -21,7 +21,8 @@
 
 /* Un color por icono, como en la polybar */
 .cpu-widget .icon     { color: #7aa2f7; }
-.gpu-widget .icon     { color: #9ece6a; }
+.temperatura .icon { color: #9ece6a; }
+.gpu-widget .icon     { color: #7dcfff; }
 .memory-widget .icon  { color: #bb9af7; }
 .disco .icon   { color: #e0af68; }
 .disco .unidad { color: #9aa5ce; font-size: 12px; font-weight: 400; padding-left: 5px; }

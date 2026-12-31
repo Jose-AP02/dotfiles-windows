@@ -146,7 +146,8 @@ En la terminal: `ls`, `ll`, `la`, `lt` (eza), `cat` (bat), `z carpeta` (zoxide),
 - **Tus alias y funciones:** en `powershell/local.ps1`. Git lo ignora.
 - **Atajos:** `ahk/komorebi.ahk`. Ábrelo otra vez para recargarlo.
 - **Una aplicación te sigue de un escritorio a otro:** Komorebi no la gestiona. Añádela a `layered_applications` en `komorebi/komorebi.json`. El nombre distingue mayúsculas y debe ser el que ve Windows (`claude.exe`, no `Claude.exe`).
-- **La temperatura de la GPU marca 0°:** cambia `gpu_index` en `yasb/config.yaml` por 0 o 1.
+- **Temperatura:** es la del procesador, leída del sensor de la placa. Si tu equipo no lo tiene, la pastilla no sale.
+- **Uso de la gráfica:** viene quitado; márcalo con clic derecho en el **?**. Si no es la gráfica que quieres, cambia `gpu_index` en `yasb/config.yaml` por 0 o 1. No muestra la temperatura porque las NVIDIA de portátil dan un número falso cuando están dormidas.
 - **Iconos del escritorio:** copia `escritorio/orden.ejemplo.txt` como `orden.txt`, pon los tuyos y ejecuta `escritorio/iconos.ps1`. La primera vez guarda cómo estaban: `iconos.ps1 -Restaurar` los devuelve.
 
 ## Deshacer

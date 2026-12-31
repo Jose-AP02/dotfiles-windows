@@ -23,7 +23,7 @@ bars:
       bottom: 0
       right: 6
     widgets:
-      left: ["cpu", "memory", "gpu", "disk"]
+      left: ["cpu", "temperatura", "memory", "disk"]
       center: ["escritorios"]
       right: ["fondos", "ayuda"]
 
@@ -42,12 +42,27 @@ widgets:
       label: "<span>\uf4bc</span> {info[percent][total]:.0f}%"
       update_interval: 2000
 
-  # Clic: cambia entre temperatura y uso
+  # Temperatura del procesador, del sensor de la placa. Si no hay sensor, se esconde.
+  temperatura:
+    type: "yasb.custom.CustomWidget"
+    options:
+      label: "<span>\uf2c9</span> {data}°"
+      label_alt: "<span>\uf2c9</span> {data}°"
+      class_name: "temperatura"
+      tooltip: false
+      exec_options:
+        run_cmd: '"%USERPROFILE%\dotfiles-windows\yasb\temperatura.cmd"'
+        run_interval: 5000
+        return_format: "string"
+        hide_empty: true
+
+  # Uso de la gráfica; clic: memoria. Sin temperatura a propósito: cuando una NVIDIA
+  # de portátil se duerme, el controlador repite un número fijo que no es real.
   gpu:
     type: "yasb.gpu.GpuWidget"
     options:
-      label: "<span>\uf2c9</span> {info[temp]}°"
-      label_alt: "<span>\uf2c9</span> {info[utilization]}%"
+      label: "<span>\uf2db</span> {info[utilization]}%"
+      label_alt: "<span>\uf2db</span> {info[mem_used]}"
       gpu_index: 1               # con dos gráficas; con una, 0 (lo ajusta instalar.ps1)
       hide_decimal: true
       update_interval: 5000

@@ -23,7 +23,7 @@ lg | Git (lazygit)
 ll / lt | Lista / árbol
 
 # En la barra
-Clic en GPU o disco | Cambiar el dato
+Clic en el disco | Cambiar el dato
 Clic en la imagen | Elegir fondo
 Clic en ? | Esta ayuda
 Clic derecho en ? | Elegir qué sale aquí
