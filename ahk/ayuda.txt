@@ -10,7 +10,7 @@ Alt + Tab | Cambiar de ventana
 
 # Abrir
 Win + Enter | Terminal
-Win + º | Terminal desplegable
+Win + ñ | Terminal desplegable
 Win + Mayús + F | Elegir fondo
 Alt + F1 | Esta ayuda
 ---

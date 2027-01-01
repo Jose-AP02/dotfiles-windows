@@ -37,6 +37,22 @@ Clic derecho en el **?** y marca lo que quieras ver. Wifi, volumen, batería y h
 
 ![Ventana con casillas para configurar la barra](capturas/configurar.jpg)
 
+### Uso de Claude en la barra
+
+Si usas [Claude Code](https://claude.com/claude-code), el robot naranja enseña cuánto llevas del límite de 5 horas. Con clic derecho pasa al semanal, y con clic salen los dos y cuándo se reinician.
+
+![Menú con los límites de Claude, con datos de ejemplo](capturas/claude.jpg)
+
+*Datos de ejemplo.*
+
+Viene con YASB, que lee la sesión de Claude Code de tu equipo y pregunta solo a Anthropic. En este repo no hay ninguna clave. Si no tienes sesión iniciada, el instalador quita la pastilla.
+
+### Terminal desplegable
+
+**Win+ñ** saca una terminal encima de lo que tengas, en cualquier escritorio. La misma tecla la esconde, y lo que estuviera en marcha sigue. Es el *scratchpad* de bspwm.
+
+![Terminal desplegable sobre el escritorio de desarrollo](capturas/desplegable.jpg)
+
 ### Con qué está hecho
 
 | En Arch | Aquí | Config |
@@ -133,7 +149,7 @@ Funcionan en los dos escritorios, salvo Win+flechas.
 | **Win+W** | **Cerrar** pestaña o ventana | Abrir los widgets |
 | Win+Mayús+F | Galería de fondos | |
 | Alt+F1 | Ayuda de atajos | |
-| Win+º | Terminal desplegable, con otra ya abierta | Lo mismo |
+| Win+ñ | Sacar o esconder la terminal desplegable (la tecla a la derecha de la L) | |
 
 En la terminal: `ls`, `ll`, `la`, `lt` (eza), `cat` (bat), `z carpeta` (zoxide), `lg` (lazygit), `y` (yazi).
 
@@ -148,7 +164,7 @@ En la terminal: `ls`, `ll`, `la`, `lt` (eza), `cat` (bat), `z carpeta` (zoxide),
 - **Atajos:** `ahk/komorebi.ahk`. Ábrelo otra vez para recargarlo.
 - **Una aplicación te sigue de un escritorio a otro:** Komorebi no la gestiona. Añádela a `layered_applications` en `komorebi/komorebi.json`. El nombre distingue mayúsculas y debe ser el que ve Windows (`claude.exe`, no `Claude.exe`).
 - **Temperatura:** es la del procesador, leída del sensor de la placa. Si tu equipo no lo tiene, la pastilla no sale.
-- **Uso de Claude:** enseña cuánto llevas del límite de 5 horas; con clic derecho, el semanal. Necesita tener iniciada la sesión en [Claude Code](https://claude.com/claude-code): YASB lee esa sesión y pregunta solo a Anthropic. Si no lo usas, el instalador quita la pastilla.
+- **Terminal desplegable:** el tamaño está al principio de `ahk/desplegable.ahk`.
 - **Uso de la gráfica:** viene quitado; márcalo con clic derecho en el **?**. Si no es la gráfica que quieres, cambia `gpu_index` en `yasb/config.yaml` por 0 o 1. No muestra la temperatura porque las NVIDIA de portátil dan un número falso cuando están dormidas.
 - **Iconos del escritorio:** copia `escritorio/orden.ejemplo.txt` como `orden.txt`, pon los tuyos y ejecuta `escritorio/iconos.ps1`. La primera vez guarda cómo estaban: `iconos.ps1 -Restaurar` los devuelve.
 

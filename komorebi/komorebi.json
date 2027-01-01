@@ -16,6 +16,9 @@
     "unfocused_border": "Base02",
     "bar_accent": "Base0D"
   },
+  "ignore_rules": [
+    { "kind": "Title", "id": "Desplegable", "matching_strategy": "Equals" }
+  ],
   "floating_applications": [
     { "kind": "Exe", "id": "blender.exe", "matching_strategy": "Equals" }
   ],

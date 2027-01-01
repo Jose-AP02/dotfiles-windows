@@ -2,6 +2,7 @@
 #SingleInstance Force
 #Include transicion.ahk
 #Include temperatura.ahk
+#Include desplegable.ahk
 
 ; Equivalente a sxhkdrc: cada línea es un atajo y la orden que lanza.
 ; # = Win, ^ = Ctrl, ! = Alt
@@ -129,6 +130,7 @@ IniciarEscucha()
 #^Right::IrA('cycle-workspace next')          ; super + ctrl + flechas, como en Arch
 #^Left::IrA('cycle-workspace previous')       ; (tapa el cambio de escritorio virtual de Windows)
 #Enter::Run('wt.exe')                         ; terminal (super + Return en sxhkd)
+#SC027::Desplegable()                         ; Win + ñ: terminal desplegable (SC027 = la tecla a la derecha de la L)
 !F1::Run('"' A_AhkPath '" "' A_ScriptDir '\ayuda.ahk"')   ; chuleta de atajos (alt + F1 en sxhkd)
 
 ; Win + flechas mueve el foco, pero solo en "desarrollo".
