@@ -3,6 +3,7 @@
 #Include transicion.ahk
 #Include temperatura.ahk
 #Include desplegable.ahk
+#Include clicbarra.ahk
 
 ; Equivalente a sxhkdrc: cada línea es un atajo y la orden que lanza.
 ; # = Win, ^ = Ctrl, ! = Alt
