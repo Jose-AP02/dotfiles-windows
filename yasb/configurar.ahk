@@ -7,7 +7,7 @@
 
 Archivo := A_ScriptDir '\config.yaml'
 Lados := Map(
-    'left',  [['cpu', 'Procesador'], ['temperatura', 'Temperatura'], ['memory', 'Memoria'], ['gpu', 'Uso de la gráfica'], ['disk', 'Espacio en disco']],
+    'left',  [['cpu', 'Procesador'], ['temperatura', 'Temperatura'], ['memory', 'Memoria'], ['gpu', 'Uso de la gráfica'], ['disk', 'Espacio en disco'], ['claude', 'Uso de Claude']],
     'right', [['fondos', 'Elegir fondo'], ['ayuda', 'Ayuda (fija)'], ['wifi', 'Wifi'], ['volume', 'Volumen'], ['battery', 'Batería'], ['clock', 'Hora']])
 
 texto := FileRead(Archivo, 'UTF-8')

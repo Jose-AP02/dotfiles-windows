@@ -26,6 +26,9 @@
 .memory-widget .icon  { color: #bb9af7; }
 .disco .icon   { color: #e0af68; }
 .disco .unidad { color: #9aa5ce; font-size: 12px; font-weight: 400; padding-left: 5px; }
+.claude-usage .icon   { color: #ff9e64; }
+.claude-usage .unidad { color: #9aa5ce; font-size: 12px; font-weight: 400; padding-left: 5px; }
+.claude-usage .stale  { color: #f7768e; }
 .volume-widget .icon  { color: #7dcfff; }
 .wallpapers-widget .icon { color: #bb9af7; padding-right: 0; }
 .ayuda .icon           { color: #e0af68; padding-right: 0; }
@@ -55,6 +58,25 @@
 .komorebi-workspaces .ws-btn.active    { background-color: #7aa2f7; color: #1a1b26; }
 
 /* Menús */
+.claude-usage-menu { background-color: #1a1b26; min-width: 300px; }
+.claude-usage-menu .header { padding: 14px 16px 8px 16px; }
+.claude-usage-menu .header .text { font-size: 14px; color: #7aa2f7; }
+.claude-usage-menu .header .refresh,
+.claude-usage-menu .header .pin-btn { color: #9aa5ce; font-size: 14px; padding: 2px 5px; border-radius: 4px; }
+.claude-usage-menu .header .pin-btn { font-family: "Segoe Fluent Icons"; }
+.claude-usage-menu .header .refresh:hover,
+.claude-usage-menu .header .pin-btn:hover { background-color: #283457; color: #c0caf5; }
+.claude-usage-menu .section { padding: 8px 16px 14px 16px; }
+.claude-usage-menu .section .title { font-size: 12px; padding-bottom: 8px; }
+.claude-usage-menu .progress { background-color: #283457; border-radius: 4px; min-height: 8px; max-height: 8px; }
+.claude-usage-menu .progress .fill { background-color: #9ece6a; border-radius: 4px; }
+.claude-usage-menu .progress.medium .fill { background-color: #e0af68; }
+.claude-usage-menu .progress.high .fill { background-color: #f7768e; }
+.claude-usage-menu .reset { color: #9aa5ce; font-size: 12px; font-weight: 400; padding-top: 8px; }
+.claude-usage-menu .percent { padding-top: 8px; }
+.claude-usage-menu .percent.medium { color: #e0af68; }
+.claude-usage-menu .percent.high { color: #f7768e; }
+.claude-usage-menu .date { color: #9aa5ce; font-size: 11px; font-weight: 400; padding-top: 2px; }
 .clock-popup.calendar, .audio-menu, .wifi-menu, .context-menu {
     background-color: #1a1b26;
 }

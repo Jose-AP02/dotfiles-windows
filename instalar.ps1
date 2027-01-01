@@ -174,6 +174,12 @@ if ($graficas.Count -lt 2 -and [IO.File]::ReadAllText($barra) -match 'gpu_index:
     }
 }
 
+if (-not (Test-Path "$env:USERPROFILE\.claude\.credentials.json") -and [IO.File]::ReadAllText($barra) -match ', "claude"\]') {
+    Invoke-Paso 'Quitar de la barra el uso de Claude (no tienes sesión de Claude Code)' {
+        [IO.File]::WriteAllText($barra, [IO.File]::ReadAllText($barra).Replace(', "claude"]', ']'))
+    }
+}
+
 # 8. Arranque automático
 Invoke-Paso 'Crear los accesos directos de Inicio' { & "$dot\arranque\arranque.ps1" }
 

@@ -94,7 +94,7 @@ Qué hace, en orden:
 4. Crea las variables de usuario `KOMOREBI_CONFIG_HOME` y `YASB_CONFIG_HOME`. Si ya las tenías, guarda su valor.
 5. Añade una línea a tu perfil de PowerShell 7. Esa línea cambia el prompt, los colores, Tab, las flechas, Ctrl+R y Ctrl+T, y sustituye `ls` y `cat`. Lo que pongas después de ella manda sobre lo mío.
 6. Sustituye la config de Windows Terminal. La tuya queda en `.antes\terminal.json`.
-7. Ajusta la barra si solo tienes una gráfica.
+7. Ajusta la barra si solo tienes una gráfica o no usas Claude Code.
 8. Crea los accesos directos de Inicio.
 
 Al terminar, cierra sesión y vuelve a entrar.
@@ -148,6 +148,7 @@ En la terminal: `ls`, `ll`, `la`, `lt` (eza), `cat` (bat), `z carpeta` (zoxide),
 - **Atajos:** `ahk/komorebi.ahk`. Ábrelo otra vez para recargarlo.
 - **Una aplicación te sigue de un escritorio a otro:** Komorebi no la gestiona. Añádela a `layered_applications` en `komorebi/komorebi.json`. El nombre distingue mayúsculas y debe ser el que ve Windows (`claude.exe`, no `Claude.exe`).
 - **Temperatura:** es la del procesador, leída del sensor de la placa. Si tu equipo no lo tiene, la pastilla no sale.
+- **Uso de Claude:** enseña cuánto llevas del límite de 5 horas; con clic derecho, el semanal. Necesita tener iniciada la sesión en [Claude Code](https://claude.com/claude-code): YASB lee esa sesión y pregunta solo a Anthropic. Si no lo usas, el instalador quita la pastilla.
 - **Uso de la gráfica:** viene quitado; márcalo con clic derecho en el **?**. Si no es la gráfica que quieres, cambia `gpu_index` en `yasb/config.yaml` por 0 o 1. No muestra la temperatura porque las NVIDIA de portátil dan un número falso cuando están dormidas.
 - **Iconos del escritorio:** copia `escritorio/orden.ejemplo.txt` como `orden.txt`, pon los tuyos y ejecuta `escritorio/iconos.ps1`. La primera vez guarda cómo estaban: `iconos.ps1 -Restaurar` los devuelve.
 

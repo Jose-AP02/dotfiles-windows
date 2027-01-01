@@ -24,6 +24,7 @@ ll / lt | Lista / árbol
 
 # En la barra
 Clic en el disco | Cambiar el dato
+Clic en Claude | Ver los límites
 Clic en la imagen | Elegir fondo
 Clic en ? | Esta ayuda
 Clic derecho en ? | Elegir qué sale aquí
