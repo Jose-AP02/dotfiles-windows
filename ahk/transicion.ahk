@@ -4,10 +4,11 @@
 ;   - debajo de las ventanas, el fondo nuevo, porque Windows tarda unos 0,4 s en ponerlo
 
 DuracionFundido := 220   ; en milisegundos. 0 = sin transición
+AltoCapas := A_ScreenHeight
 Cambio := 0              ; número del último cambio: lo que quede de uno anterior se descarta
 
 Transicion(destino, cambiar) {
-    global Cambio
+    global Cambio, AltoCapas
     static foto := 0, capaFoto := 0, capaFondo := 0
     ; con varios monitores, o con las animaciones de Windows desactivadas, cambio directo
     DllCall('SystemParametersInfo', 'UInt', 0x1042, 'UInt', 0, 'Int*', &animaciones := 1, 'UInt', 0)
@@ -17,6 +18,7 @@ Transicion(destino, cambiar) {
     if !foto
         foto := Lienzo(), capaFoto := Capa(), capaFondo := Capa()
     Cambio += 1
+    AltoCapas := AltoSinBarra()
 
     pantalla := DllCall('GetDC', 'Ptr', 0, 'Ptr')
     DllCall('BitBlt', 'Ptr', foto, 'Int', 0, 'Int', 0, 'Int', A_ScreenWidth, 'Int', A_ScreenHeight, 'Ptr', pantalla, 'Int', 0, 'Int', 0, 'UInt', 0xCC0020)
@@ -81,8 +83,19 @@ Capa() {
 
 Colocar(capa, orden) => DllCall('SetWindowPos', 'Ptr', capa, 'Ptr', orden, 'Int', 0, 'Int', 0, 'Int', 0, 'Int', 0, 'UInt', 0x53)
 
+; Las capas no tapan la barra de Windows. Si ocuparan toda la pantalla, Windows creería que
+; hay una app a pantalla completa: pone "No molestar" (la campana) y la barra parpadea.
+AltoSinBarra() {
+    if WinExist('ahk_class Shell_TrayWnd') {
+        WinGetPos(, &y)
+        if y > A_ScreenHeight / 2
+            return Min(y, A_ScreenHeight - 2)
+    }
+    return A_ScreenHeight - 2
+}
+
 Pintar(capa, imagen, opacidad) {
-    tam := Buffer(8), NumPut('Int', A_ScreenWidth, 'Int', A_ScreenHeight, tam)
+    tam := Buffer(8), NumPut('Int', A_ScreenWidth, 'Int', AltoCapas, tam)
     DllCall('UpdateLayeredWindow', 'Ptr', capa, 'Ptr', 0, 'Int64*', 0, 'Ptr', tam, 'Ptr', imagen, 'Int64*', 0, 'UInt', 0, 'UInt*', opacidad << 16, 'UInt', 2)
 }
 
