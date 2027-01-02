@@ -162,6 +162,7 @@ En la terminal: `ls`, `ll`, `la`, `lt` (eza), `cat` (bat), `z carpeta` (zoxide),
 - **Colección:** las direcciones están en `wallpapers/coleccion.txt`. Añade o quita líneas y ejecuta `wallpapers/descargar.ps1`.
 - **Barra:** clic derecho en el **?**. Para más detalle, `yasb/config.yaml` y `yasb/styles.css`, que se recargan al guardar.
 - **Letra de la terminal:** en Windows Terminal, Configuración > Valores predeterminados > Apariencia. Con Ctrl+rueda la cambias solo un momento.
+- **Dibujo al abrir la terminal:** sale uno al azar de `fastfetch/logos/`. Borra los que no quieras; si dejas uno, queda fijo.
 - **Tus alias y funciones:** en `powershell/local.ps1`. Git lo ignora.
 - **Fundido al cambiar de escritorio:** `DuracionFundido` en `ahk/transicion.ahk`, en milisegundos; con 0 se quita. Sale con los atajos y al hacer clic en la barra, con un solo monitor.
 - **Atajos:** `ahk/komorebi.ahk`. Ábrelo otra vez para recargarlo.

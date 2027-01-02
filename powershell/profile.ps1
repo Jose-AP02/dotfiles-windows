@@ -78,5 +78,9 @@ if (Test-Cmd zoxide) { Invoke-Expression (& { (zoxide init powershell | Out-Stri
 
 # Solo en Windows Terminal, no en scripts
 if ($env:WT_SESSION -and -not [Console]::IsOutputRedirected -and (Test-Cmd fastfetch)) {
-    fastfetch -c "$dot\fastfetch\config.jsonc"
+    # Un dibujo al azar en cada terminal: quita o añade archivos en fastfetch\logos
+    $dibujo = Get-ChildItem "$dot\fastfetch\logos\*.ans" -ErrorAction Ignore | Get-Random
+    $logo = if ($dibujo) { '--logo-type', 'file-raw', '--logo', $dibujo.FullName }
+    fastfetch -c "$dot\fastfetch\config.jsonc" @logo
+    Remove-Variable dibujo, logo
 }

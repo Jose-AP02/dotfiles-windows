@@ -1,5 +1,6 @@
 {
   "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+  // El dibujo lo elige al azar profile.ps1 en fastfetch/logos. Este sale si no hay ninguno.
   "logo": { "type": "small", "padding": { "top": 1, "left": 1, "right": 3 } },
   "display": { "separator": "  ", "color": { "keys": "blue", "title": "magenta" } },
   // Solo módulos rápidos: esto se ejecuta al abrir cada terminal.
