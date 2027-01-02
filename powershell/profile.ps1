@@ -76,11 +76,12 @@ if (Test-Path "$PSScriptRoot\local.ps1") { . "$PSScriptRoot\local.ps1" }
 # zoxide va al final: engancha el prompt que ya puso Oh My Posh
 if (Test-Cmd zoxide) { Invoke-Expression (& { (zoxide init powershell | Out-String) }) }
 
-# Solo en Windows Terminal, no en scripts
-if ($env:WT_SESSION -and -not [Console]::IsOutputRedirected -and (Test-Cmd fastfetch)) {
+# Solo en Windows Terminal, no en scripts ni si la ventana es tan estrecha que no cabe
+if ($env:WT_SESSION -and [Console]::WindowWidth -ge 36 -and -not [Console]::IsOutputRedirected -and (Test-Cmd fastfetch)) {
     # Un dibujo al azar en cada terminal: quita o añade archivos en fastfetch\logos
     $dibujo = Get-ChildItem "$dot\fastfetch\logos\*.ans" -ErrorAction Ignore | Get-Random
-    $logo = if ($dibujo) { '--logo-type', 'file-raw', '--logo', $dibujo.FullName }
+    $logo = if ([Console]::WindowWidth -lt 62) { '--logo', 'none' }   # estrecha: partiría el dibujo
+    elseif ($dibujo) { '--logo-type', 'file-raw', '--logo', $dibujo.FullName }
     fastfetch -c "$dot\fastfetch\config.jsonc" @logo
     Remove-Variable dibujo, logo
 }
