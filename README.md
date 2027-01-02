@@ -33,9 +33,9 @@ Cada aplicación se queda en el escritorio donde la abres, y cada escritorio tie
 
 ### Barra a tu gusto, sin tocar código
 
-Clic derecho en el **?** y marca lo que quieras ver. Wifi, volumen, batería y hora vienen quitados porque ya salen en la barra de Windows.
+Clic derecho en el **?** y marca lo que quieras ver. Wifi, volumen, batería y hora vienen quitados porque ya salen en la barra de Windows. Abajo eliges la animación al llevar una ventana al otro escritorio: normal, agujero negro o ninguna.
 
-![Ventana con casillas para configurar la barra](capturas/configurar.jpg)
+![Ventana de ajustes de la barra y la animación](capturas/configurar.jpg)
 
 ### Uso de Claude en la barra
 
@@ -143,6 +143,7 @@ Funcionan en los dos escritorios, salvo Win+flechas.
 |---|---|---|
 | Win+1 / Win+2 | Ir a normal / desarrollo | Abrir la 1.ª o 2.ª app de la barra de tareas |
 | Win+Ctrl+←/→ | Escritorio anterior / siguiente | Cambiar de escritorio virtual |
+| Win+Mayús+1 / 2 | Llevar la ventana a normal / desarrollo | Abrir otra ventana de la 1.ª o 2.ª app de la barra de tareas |
 | Ctrl+Alt+RePág/AvPág | Lo mismo, para un gesto de 4 dedos del touchpad | |
 | Win+flechas | Mover el foco (solo en desarrollo) | Acoplar ventanas |
 | Win+Enter | Terminal | |
@@ -150,6 +151,8 @@ Funcionan en los dos escritorios, salvo Win+flechas.
 | Win+Mayús+F | Galería de fondos | |
 | Alt+F1 | Ayuda de atajos | |
 | Win+ñ | Sacar o esconder la terminal desplegable (la tecla a la derecha de la L) | |
+
+También puedes arrastrar una ventana hasta "normal" o "desarrollo" en la barra y soltarla: se va allí y tú te quedas donde estás. La animación se cambia con clic derecho en el **?**.
 
 En la terminal: `ls`, `ll`, `la`, `lt` (eza), `cat` (bat), `z carpeta` (zoxide), `lg` (lazygit), `y` (yazi).
 

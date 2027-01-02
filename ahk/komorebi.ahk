@@ -1,14 +1,20 @@
 #Requires AutoHotkey v2.0
 #SingleInstance Force
+Critical()             ; mientras carga, los atajos esperan su turno
+Escritorio := '0'      ; último escritorio conocido
+BotonesBarra := []
+Arrastrada := 0        ; ventana que se está arrastrando (llevar.ahk)
+Comprobada := {id: 0, gestionada: false}
+
 #Include transicion.ahk
 #Include temperatura.ahk
 #Include desplegable.ahk
 #Include clicbarra.ahk
+#Include absorber.ahk
+#Include llevar.ahk
 
 ; Equivalente a sxhkdrc: cada línea es un atajo y la orden que lanza.
 ; # = Win, ^ = Ctrl, ! = Alt
-
-Escritorio := '0'   ; último escritorio conocido
 
 Komorebic(args) {
     RunWait('komorebic.exe ' args, , 'Hide')
@@ -123,9 +129,12 @@ AplicarEscritorio(n) {
 OnExit((*) => MostrarIconos(true))   ; si cierras el script, los iconos vuelven
 SincronizarIconos()                  ; estado correcto al arrancar
 IniciarEscucha()
+Critical('Off')
 
 #1::IrA('focus-workspace 0')                  ; escritorio "normal"
 #2::IrA('focus-workspace 1')                  ; escritorio "desarrollo"
+#+1::Llevar(WinExist('A'), '0')                ; llevar la ventana a "normal"
+#+2::Llevar(WinExist('A'), '1')                ; llevar la ventana a "desarrollo"
 ^!PgDn::IrA('cycle-workspace next')           ; gesto de 4 dedos
 ^!PgUp::IrA('cycle-workspace previous')       ; gesto de 4 dedos
 #^Right::IrA('cycle-workspace next')          ; super + ctrl + flechas, como en Arch

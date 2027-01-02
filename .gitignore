@@ -7,6 +7,7 @@
 # lo tuyo de antes de instalar y tus ajustes
 .antes/
 powershell/local.ps1
+ahk/ajustes.ini
 # nombres de archivos personales
 escritorio/*.json
 escritorio/orden.txt

@@ -61,8 +61,8 @@ FondoPuesto(fondo, lienzo) {
 }
 
 Fundir(capa, imagen, ms, sigue := () => true) {
-    inicio := A_TickCount
-    while (t := (A_TickCount - inicio) / ms) < 1 {
+    inicio := Reloj()
+    while (t := (Reloj() - inicio) / ms) < 1 {
         if !sigue()                                       ; ha empezado otro cambio
             return false
         Pintar(capa, imagen, Round(255 * (1 - t) ** 2))   ; rápido al principio y suave al final
@@ -72,6 +72,13 @@ Fundir(capa, imagen, ms, sigue := () => true) {
         return false
     Pintar(capa, imagen, 0)
     return true
+}
+
+; Milisegundos con decimales. A_TickCount avanza de 16 en 16 y el movimiento iría a saltitos.
+Reloj() {
+    static porMs := (DllCall('QueryPerformanceFrequency', 'Int64*', &f := 0), f / 1000)
+    DllCall('QueryPerformanceCounter', 'Int64*', &ahora := 0)
+    return ahora / porMs
 }
 
 ; Ventana sin marco que no recibe clics ni foco

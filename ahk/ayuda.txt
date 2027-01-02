@@ -2,6 +2,8 @@
 Win + 1 | Normal: ventanas sueltas
 Win + 2 | Desarrollo: se reparten solas
 Win + Ctrl + ← → | Anterior / siguiente
+Win + Mayús + 1 / 2 | Llevar allí la ventana
+Arrastrar a la barra | Lo mismo, con el ratón
 
 # Ventanas
 Win + ← ↑ ↓ → | Mover el foco (en desarrollo)
